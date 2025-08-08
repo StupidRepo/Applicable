@@ -1,0 +1,10 @@
+{
+	"name": "Fetcher",
+	"tasks": {
+		"dev": "deno run -A main.ts"
+	},
+	"imports": {
+		"@b-fuse/deno-dom": "jsr:@b-fuze/deno-dom"
+	},
+	"exports": "./main.ts"
+}

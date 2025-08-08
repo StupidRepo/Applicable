@@ -1,0 +1,5 @@
+.idea/
+*deno.lock
+*.results.json
+*.results.html
+fetcher/test_assets/*.html

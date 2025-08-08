@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title><%= it.data.basename %></title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <style>
+            .popover {
+                max-width: fit-content !important;
+                word-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+        </style>
+    </head>
+    <body class="p-2">
+        <div class="d-flex flex-column align-items-center">
+            <h1><code><%= it.data.basename %></code></h1>
+            <small class="text-muted">Showing <%= it.data.results.length %> result<%= it.data.results.length !== 1 ? 's' : '' %>!</small>
+        </div>
+        <hr>
+        <div class="container-fluid">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+                <% it.data.results.forEach((item) => { %>
+                    <div class="col">
+                        <div class="card d-flex flex-column h-100">
+                            <div class="card-header">
+                                <div class="d-flex align-items-center gap-1">
+                                    <div>
+                                        <img src="<%= item.app_icon_url %>" class="rounded-1 me-2" width="34" height="34" alt="App icon">
+                                    </div>
+                                    <div class="text-break">
+                                        <div data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="<code><%= item.package_id %></code>">
+                                            <%= item.app_title %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body text-body-secondary d-flex justify-content-between align-items-center gap-2">
+                                <span class="text-muted" title="<%= new Date(item.modified_date).toUTCString() %>">
+                                    Modified on <%= it.moment(item.modified_date).format("ll") %>
+                                </span>
+
+                                <a href="https://play.google.com/store/apps/details?id=<%= item.package_id %>" class="btn btn-outline-primary btn-sm">Open in Play Store</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <script defer>
+            document.addEventListener('DOMContentLoaded', function() {
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Popover(tooltipTriggerEl, {
+                        trigger: 'hover',
+                        container: 'body',
+                        html: true,
+                        sanitize: false
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+{
+	"name": "HTML-Generator",
+	"tasks": {
+		"dev": "deno run -A main.ts"
+	},
+	"imports": {
+	},
+	"exports": "./main.ts"
+}
